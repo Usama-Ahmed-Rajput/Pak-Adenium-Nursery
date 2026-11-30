@@ -18,6 +18,12 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (!formData.name.trim() || !formData.phone.trim() || !formData.message.trim()) {
+      setError("Please fill in your name, phone/WhatsApp number, and message.");
+      return;
+    }
+
     setLoading(true);
 
     try {

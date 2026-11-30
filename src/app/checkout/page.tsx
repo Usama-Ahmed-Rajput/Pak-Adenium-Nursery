@@ -65,15 +65,38 @@ export default function CheckoutPage() {
     fetch("/api/settings")
       .then((res) => res.json())
       .then((data) => {
-        if (data.settings) setSettings(data.settings);
+        if (data.settings) {
+          setSettings(data.settings);
+          const pm = data.settings.payment_methods;
+          if (pm) {
+            const enabledList: string[] = [];
+            if (pm.cod_enabled !== false) enabledList.push("Cash on Delivery");
+            if (pm.bank_transfer_enabled !== false) enabledList.push("Bank Transfer");
+            if (pm.easypaisa_enabled || pm.jazzcash_enabled) enabledList.push("EasyPaisa/JazzCash");
+
+            setFormData((prev) => {
+              if (enabledList.length > 0 && !enabledList.includes(prev.payment_method)) {
+                return { ...prev, payment_method: enabledList[0] };
+              }
+              return prev;
+            });
+          }
+        }
       })
       .catch(() => {});
   }, []);
 
-  const freeShippingThreshold = settings?.shipping?.free_shipping_threshold ?? 6000;
-  const standardRate = settings?.shipping?.default_shipping_fee ?? 350;
+  const freeShippingThreshold = settings?.shipping?.free_shipping_threshold ?? 10000;
+  const standardRate = settings?.shipping?.default_shipping_fee ?? 500;
   const shippingFee = subtotal >= freeShippingThreshold ? 0 : standardRate;
   const grandTotal = subtotal + shippingFee;
+
+  const codEnabled = settings?.payment_methods?.cod_enabled ?? true;
+  const bankEnabled = settings?.payment_methods?.bank_transfer_enabled ?? true;
+  const walletEnabled = settings
+    ? Boolean(settings.payment_methods?.easypaisa_enabled || settings.payment_methods?.jazzcash_enabled)
+    : true;
+  const anyPaymentEnabled = codEnabled || bankEnabled || walletEnabled;
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -98,7 +121,11 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (!formData.customer_name || !formData.customer_phone || !formData.shipping_address) {
+    const cleanName = formData.customer_name.trim();
+    const cleanPhone = formData.customer_phone.trim();
+    const cleanAddress = formData.shipping_address.trim();
+
+    if (!cleanName || !cleanPhone || !cleanAddress) {
       setErrorMessage("Please fill in all required customer name, phone, and delivery address fields.");
       return;
     }
@@ -107,15 +134,15 @@ export default function CheckoutPage() {
 
     try {
       const payload = {
-        customer_name: formData.customer_name,
-        customer_phone: formData.customer_phone,
-        customer_whatsapp: formData.customer_whatsapp || formData.customer_phone,
-        customer_email: formData.customer_email,
+        customer_name: cleanName,
+        customer_phone: cleanPhone,
+        customer_whatsapp: formData.customer_whatsapp.trim() || cleanPhone,
+        customer_email: formData.customer_email.trim(),
         province: formData.province,
         city: formData.city,
-        area: formData.area,
-        shipping_address: formData.shipping_address,
-        order_notes: formData.order_notes,
+        area: formData.area.trim(),
+        shipping_address: cleanAddress,
+        order_notes: formData.order_notes.trim(),
         payment_method: formData.payment_method,
         items: items.map((i) => ({
           product_id: i.id,
@@ -382,7 +409,14 @@ export default function CheckoutPage() {
                 </h2>
 
                 <div className="space-y-3">
+                  {!anyPaymentEnabled && (
+                    <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+                      Online payment methods are currently being updated. Please contact our nursery via WhatsApp to complete your order.
+                    </div>
+                  )}
+
                   {/* COD */}
+                  {codEnabled && (
                   <label
                     className={`flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer transition-all ${
                       formData.payment_method === "Cash on Delivery"
@@ -410,8 +444,10 @@ export default function CheckoutPage() {
                       </p>
                     </div>
                   </label>
+                  )}
 
                   {/* Bank Transfer */}
+                  {bankEnabled && (
                   <label
                     className={`flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer transition-all ${
                       formData.payment_method === "Bank Transfer"
@@ -447,8 +483,10 @@ export default function CheckoutPage() {
                       )}
                     </div>
                   </label>
+                  )}
 
                   {/* EasyPaisa / JazzCash */}
+                  {walletEnabled && (
                   <label
                     className={`flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer transition-all ${
                       formData.payment_method === "EasyPaisa/JazzCash"
@@ -492,6 +530,7 @@ export default function CheckoutPage() {
                       )}
                     </div>
                   </label>
+                  )}
                 </div>
               </div>
             </div>
@@ -553,7 +592,7 @@ export default function CheckoutPage() {
 
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !anyPaymentEnabled}
                   className="w-full py-4 px-6 rounded-xl bg-botanical-900 hover:bg-botanical-950 text-ivory font-medium text-sm flex items-center justify-center gap-2 shadow-card transition-all disabled:opacity-50"
                 >
                   {isSubmitting ? (

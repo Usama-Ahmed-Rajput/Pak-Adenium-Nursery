@@ -148,7 +148,9 @@ export default function CustomerManager({ initialCustomers }: CustomerManagerPro
                       #{customer.last_order_number}
                     </span>
                     <span className="text-[10px]">
-                      {new Date(customer.last_order_date).toLocaleDateString()}
+                      {new Date(customer.last_order_date).toLocaleDateString("en-PK", {
+                        timeZone: "Asia/Karachi",
+                      })}
                     </span>
                   </td>
 

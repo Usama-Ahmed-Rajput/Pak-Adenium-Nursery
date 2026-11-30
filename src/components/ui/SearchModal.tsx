@@ -154,7 +154,11 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 >
                   <div className="w-14 h-14 rounded-lg overflow-hidden bg-ivory-sand flex-shrink-0 border border-botanical-200/40">
                     <img
-                      src={product.images[0]?.image_url}
+                      src={
+                        product.images?.find((img) => img.is_primary)?.image_url ||
+                        product.images?.[0]?.image_url ||
+                        "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=400&auto=format&fit=crop"
+                      }
                       alt={product.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                     />

@@ -23,6 +23,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
   const [editingCategory, setEditingCategory] = useState<Partial<Category> | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [notification, setNotification] = useState<{ message: string; type: "success" | "error" } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -77,8 +78,10 @@ export default function CategoryManager({ initialCategories }: { initialCategori
   };
 
   const handleDelete = async (id: string, name: string) => {
+    if (deletingId === id) return;
     if (!confirm(`Are you sure you want to delete category "${name}"? Existing products in this category will remain safe.`)) return;
 
+    setDeletingId(id);
     try {
       const res = await fetch(`/api/admin/categories?id=${id}`, { method: "DELETE" });
       if (res.ok) {
@@ -90,6 +93,8 @@ export default function CategoryManager({ initialCategories }: { initialCategori
       }
     } catch {
       showNotification("Error deleting category.", "error");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -201,8 +206,10 @@ export default function CategoryManager({ initialCategories }: { initialCategori
                   <Edit2 className="w-4 h-4" />
                 </button>
                 <button
+                  type="button"
+                  disabled={deletingId === c.id}
                   onClick={() => handleDelete(c.id, c.name)}
-                  className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors"
+                  className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors disabled:opacity-40"
                   title="Delete Category"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -320,7 +327,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
                 </button>
                 <button
                   type="submit"
-                  disabled={isSaving}
+                  disabled={isSaving || isUploading}
                   className="px-6 py-2 rounded-xl bg-botanical-900 hover:bg-botanical-950 text-ivory font-semibold shadow-card flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}

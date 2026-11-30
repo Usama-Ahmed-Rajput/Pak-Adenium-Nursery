@@ -88,7 +88,10 @@ export default async function JournalPage() {
                   className="block relative aspect-[16/10] overflow-hidden bg-ivory-sand"
                 >
                   <img
-                    src={article.featured_image}
+                    src={
+                      article.featured_image ||
+                      "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?q=80&w=1200&auto=format&fit=crop"
+                    }
                     alt={article.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />

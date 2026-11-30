@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import crypto from "crypto";
+import { supabaseAdmin } from "@/lib/supabase/server";
 
 const ADMIN_COOKIE_NAME = "pak_admin_session";
 const DEV_DEFAULT_SECRET = "pak_adenium_development_secret_key_2026_botanical";
@@ -54,7 +55,11 @@ export function parseAndVerifyToken(token: string): AdminUser | null {
       .update(encodedPayload)
       .digest("base64url");
 
-    if (signature !== expectedSignature) return null;
+    const sigBuf = Buffer.from(signature);
+    const expectedBuf = Buffer.from(expectedSignature);
+    if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+      return null;
+    }
 
     const decoded = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf-8"));
     if (decoded.exp && decoded.exp < Date.now()) {
@@ -68,6 +73,19 @@ export function parseAndVerifyToken(token: string): AdminUser | null {
   } catch {
     return null;
   }
+}
+
+export async function setAdminSessionCookie(user: AdminUser): Promise<void> {
+  const isProd = process.env.NODE_ENV === "production";
+  const token = createSessionToken(user);
+  const cookieStore = await cookies();
+  cookieStore.set(ADMIN_COOKIE_NAME, token, {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 7, // 7 days
+  });
 }
 
 export async function loginAdmin(email: string, password: string): Promise<{ success: boolean; error?: string }> {
@@ -95,25 +113,36 @@ export async function loginAdmin(email: string, password: string): Promise<{ suc
     }
   }
 
-  // Constant-time comparison to prevent timing attacks
-  const emailMatch = cleanEmail === configuredEmail;
-  const passwordMatch = password === configuredPassword;
+  // Constant-time comparison using SHA-256 digests to prevent timing and length-leak attacks
+  const timingSafeEqualStr = (a: string, b: string): boolean => {
+    const hashA = crypto.createHash("sha256").update(a).digest();
+    const hashB = crypto.createHash("sha256").update(b).digest();
+    return crypto.timingSafeEqual(hashA, hashB);
+  };
+  const emailMatch = timingSafeEqualStr(cleanEmail, configuredEmail);
+  const passwordMatch = timingSafeEqualStr(password, configuredPassword);
 
   if (emailMatch && passwordMatch) {
+    let displayName = process.env.ADMIN_USER_NAME || "Tariq Mahmood (Master Grower)";
+    try {
+      const { data } = await supabaseAdmin
+        .from("site_settings")
+        .select("value")
+        .eq("key", "admin_profile")
+        .maybeSingle();
+      if (data?.value && typeof data.value.name === "string" && data.value.name.trim()) {
+        displayName = data.value.name.trim();
+      }
+    } catch {
+      // Fall back to configured default name if DB lookup is unavailable
+    }
+
     const user: AdminUser = {
       email: cleanEmail,
       role: "super_admin",
-      name: process.env.ADMIN_USER_NAME || "Tariq Mahmood (Master Grower)",
+      name: displayName,
     };
-    const token = createSessionToken(user);
-    const cookieStore = await cookies();
-    cookieStore.set(ADMIN_COOKIE_NAME, token, {
-      httpOnly: true,
-      secure: isProd,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 7, // 7 days
-    });
+    await setAdminSessionCookie(user);
     return { success: true };
   }
 

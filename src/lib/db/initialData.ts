@@ -653,8 +653,8 @@ export const initialSiteSettings: SiteSettings = {
     currency_symbol: "Rs.",
   },
   shipping: {
-    default_shipping_fee: 350,
-    free_shipping_threshold: 6000,
+    default_shipping_fee: 500,
+    free_shipping_threshold: 10000,
     courier_partners: ["TCS Express", "Leopards Courier", "Daewoo FastEx (Live Plants)"],
     delivery_time_notes: "Live specimens are dispatched on Mondays and Tuesdays to avoid weekend depot delays.",
   },

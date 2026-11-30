@@ -21,8 +21,27 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json();
-    if (!body.name || (body.price === undefined || body.price === null)) {
+    if (!body.name || !String(body.name).trim() || body.price === undefined || body.price === null) {
       return NextResponse.json({ error: "Product name and price are required" }, { status: 400 });
+    }
+
+    const priceNum = Number(body.price);
+    if (!Number.isFinite(priceNum) || priceNum <= 0) {
+      return NextResponse.json({ error: "Regular price must be greater than 0 PKR" }, { status: 400 });
+    }
+
+    if (body.sale_price !== undefined && body.sale_price !== null && body.sale_price !== "") {
+      const saleNum = Number(body.sale_price);
+      if (!Number.isFinite(saleNum) || saleNum <= 0 || saleNum >= priceNum) {
+        return NextResponse.json(
+          { error: "Sale price must be greater than 0 and strictly less than regular price" },
+          { status: 400 }
+        );
+      }
+    }
+
+    if (body.stock_quantity !== undefined && Number(body.stock_quantity) < 0) {
+      return NextResponse.json({ error: "Stock quantity cannot be negative" }, { status: 400 });
     }
 
     const saved = await saveProduct(body);

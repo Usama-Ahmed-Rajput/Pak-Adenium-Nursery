@@ -58,18 +58,23 @@ const COURIER_OPTIONS = [
 export default function OrderManager({ initialOrders, highlightId }: OrderManagerProps) {
   const router = useRouter();
   const [orders, setOrders] = useState<Order[]>(initialOrders);
+  const highlightedOrder = initialOrders.find((o) => o.id === highlightId) || null;
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(highlightedOrder);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [selectedOrder, setSelectedOrder] = useState<Order | null>(
-    initialOrders.find((o) => o.id === highlightId) || null
-  );
 
-  // Editable fields in Modal
-  const [tempOrderStatus, setTempOrderStatus] = useState<OrderStatus>("Pending");
-  const [tempPaymentStatus, setTempPaymentStatus] = useState<PaymentStatus>("Pending");
-  const [tempAdminNotes, setTempAdminNotes] = useState("");
-  const [tempTrackingNumber, setTempTrackingNumber] = useState("");
-  const [tempCourierName, setTempCourierName] = useState("");
+  // Editable fields in Modal (initialized from highlightedOrder when opened via ?highlight=)
+  const [tempOrderStatus, setTempOrderStatus] = useState<OrderStatus>(
+    highlightedOrder?.order_status || "Pending"
+  );
+  const [tempPaymentStatus, setTempPaymentStatus] = useState<PaymentStatus>(
+    highlightedOrder?.payment_status || "Pending"
+  );
+  const [tempAdminNotes, setTempAdminNotes] = useState(highlightedOrder?.admin_notes || "");
+  const [tempTrackingNumber, setTempTrackingNumber] = useState(highlightedOrder?.tracking_number || "");
+  const [tempCourierName, setTempCourierName] = useState(
+    highlightedOrder?.courier_name || COURIER_OPTIONS[0]
+  );
 
   const [isUpdating, setIsUpdating] = useState(false);
   const [notification, setNotification] = useState<{ message: string; type: "success" | "error" } | null>(null);
@@ -320,7 +325,9 @@ export default function OrderManager({ initialOrders, highlightId }: OrderManage
                 </h2>
                 <span className="text-[11px] text-charcoal-muted flex items-center gap-1 mt-0.5">
                   <Calendar className="w-3 h-3" />
-                  Placed: {new Date(selectedOrder.created_at).toLocaleString()}
+                  Placed: {new Date(selectedOrder.created_at).toLocaleString("en-PK", {
+                    timeZone: "Asia/Karachi",
+                  })}
                 </span>
               </div>
               <button

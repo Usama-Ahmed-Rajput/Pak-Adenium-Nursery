@@ -45,6 +45,7 @@ export default function ProductManager({ initialProducts, categories }: ProductM
   // Delete Confirmation Modal
   const [deletingProduct, setDeletingProduct] = useState<Product | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
 
   // Toast Notification
   const [notification, setNotification] = useState<{ message: string; type: "success" | "error" } | null>(null);
@@ -165,6 +166,8 @@ export default function ProductManager({ initialProducts, categories }: ProductM
   };
 
   const handleTogglePublished = async (product: Product) => {
+    if (togglingId === product.id) return;
+    setTogglingId(product.id);
     const updatedStatus = !product.is_published;
     try {
       const res = await fetch("/api/admin/products", {
@@ -182,16 +185,32 @@ export default function ProductManager({ initialProducts, categories }: ProductM
           "success"
         );
         router.refresh();
+      } else {
+        showNotification(data.error || "Failed to toggle publish status.", "error");
       }
     } catch {
       showNotification("Failed to toggle publish status.", "error");
+    } finally {
+      setTogglingId(null);
     }
   };
 
   const handleSaveSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingProduct?.name || !editingProduct?.price) {
-      setFormError("Product name and price are required.");
+    if (!editingProduct?.name?.trim() || !editingProduct?.price || editingProduct.price <= 0) {
+      setFormError("Product name and a valid regular price (> 0 PKR) are required.");
+      return;
+    }
+    if (
+      editingProduct.sale_price !== null &&
+      editingProduct.sale_price !== undefined &&
+      (editingProduct.sale_price <= 0 || editingProduct.sale_price >= editingProduct.price)
+    ) {
+      setFormError("Sale price must be greater than 0 and less than the regular price.");
+      return;
+    }
+    if ((editingProduct.stock_quantity ?? 0) < 0) {
+      setFormError("Stock quantity cannot be negative.");
       return;
     }
 
@@ -376,8 +395,9 @@ export default function ProductManager({ initialProducts, categories }: ProductM
                   <td className="py-3.5 px-4 text-center">
                     <button
                       type="button"
+                      disabled={togglingId === prod.id}
                       onClick={() => handleTogglePublished(prod)}
-                      className={`px-2.5 py-1 rounded-full text-[10px] font-semibold transition-all ${
+                      className={`px-2.5 py-1 rounded-full text-[10px] font-semibold transition-all disabled:opacity-50 ${
                         prod.is_published
                           ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
                           : "bg-charcoal/10 text-charcoal hover:bg-charcoal/20"

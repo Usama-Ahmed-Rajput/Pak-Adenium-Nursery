@@ -152,6 +152,14 @@ export default function InventoryManager({ initialProducts, categories, initialE
       setFormError("Price must be greater than 0 PKR.");
       return;
     }
+    if (
+      editingProduct.sale_price !== null &&
+      editingProduct.sale_price !== undefined &&
+      (editingProduct.sale_price <= 0 || editingProduct.sale_price >= editingProduct.price)
+    ) {
+      setFormError("Sale price must be greater than 0 and less than the regular price.");
+      return;
+    }
     if (editingProduct.stock_quantity < 0) {
       setFormError("Stock quantity cannot be negative.");
       return;

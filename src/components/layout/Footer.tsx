@@ -29,6 +29,23 @@ export default function Footer({
 }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
+  const isValidHttpUrl = (url?: string): url is string => {
+    if (!url || !url.trim()) return false;
+    try {
+      const parsed = new URL(url.trim());
+      return parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch {
+      return false;
+    }
+  };
+
+  const socialLinks = [
+    { label: "Facebook", url: social?.facebook },
+    { label: "Instagram", url: social?.instagram },
+    { label: "YouTube", url: social?.youtube },
+    { label: "TikTok", url: social?.tiktok },
+  ].filter((item): item is { label: string; url: string } => isValidHttpUrl(item.url));
+
   return (
     <footer className="bg-botanical-950 text-ivory/80 border-t border-botanical-800">
       {/* Botanical Trust Banner */}
@@ -102,6 +119,22 @@ export default function Footer({
               <span>{email}</span>
             </div>
           </div>
+
+          {socialLinks.length > 0 && (
+            <div className="pt-2 flex flex-wrap items-center gap-2.5 text-xs">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.url.trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-botanical-900 hover:bg-botanical-800 text-ivory/80 hover:text-clay border border-botanical-800 transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Botanical Varieties */}

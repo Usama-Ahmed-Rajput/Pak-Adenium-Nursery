@@ -48,10 +48,27 @@ export default async function OrderSuccessPage({ searchParams }: SuccessPageProp
     getSiteSettings(),
   ]);
 
+  const navProps = {
+    announcement: settings.announcement,
+    whatsappNumber: settings.general.whatsapp,
+    phone: settings.general.phone,
+    address: settings.general.address,
+    nurseryName: settings.general.nursery_name,
+  };
+  const footerProps = {
+    nurseryName: settings.general.nursery_name,
+    tagline: settings.general.tagline,
+    phone: settings.general.phone,
+    email: settings.general.email,
+    address: settings.general.address,
+    social: settings.social,
+    whatsappNumber: settings.general.whatsapp,
+  };
+
   if (!order) {
     return (
       <>
-        <Navbar />
+        <Navbar {...navProps} />
         <main className="flex-1 bg-ivory py-16 text-center">
           <div className="max-w-md mx-auto px-4 space-y-4">
             <h1 className="font-serif text-3xl font-medium text-botanical-950">
@@ -76,7 +93,7 @@ export default async function OrderSuccessPage({ searchParams }: SuccessPageProp
             </div>
           </div>
         </main>
-        <Footer />
+        <Footer {...footerProps} />
       </>
     );
   }
@@ -90,7 +107,7 @@ export default async function OrderSuccessPage({ searchParams }: SuccessPageProp
 
   return (
     <>
-      <Navbar />
+      <Navbar {...navProps} />
       <main className="flex-1 bg-ivory py-10 sm:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {/* Header Banner */}
@@ -175,7 +192,8 @@ export default async function OrderSuccessPage({ searchParams }: SuccessPageProp
 
             {/* Line Items Table */}
             <div className="border border-botanical-200 rounded-xl overflow-hidden">
-              <table className="w-full text-left text-xs">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[520px] text-left text-xs">
                 <thead className="bg-botanical-50 border-b border-botanical-200 text-botanical-800">
                   <tr>
                     <th className="py-3 px-4 font-semibold">Product &amp; Variety</th>
@@ -201,6 +219,7 @@ export default async function OrderSuccessPage({ searchParams }: SuccessPageProp
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
 
             {/* Calculations Breakdown */}
@@ -251,7 +270,7 @@ export default async function OrderSuccessPage({ searchParams }: SuccessPageProp
           </div>
         </div>
       </main>
-      <Footer />
+      <Footer {...footerProps} />
     </>
   );
 }

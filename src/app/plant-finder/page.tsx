@@ -267,8 +267,10 @@ export default function PlantFinderPage() {
                   return (
                     <button
                       key={opt.value}
+                      type="button"
+                      disabled={isLoading}
                       onClick={() => handleSelectOption(opt.value)}
-                      className={`text-left p-4 sm:p-5 rounded-2xl border transition-all flex items-start justify-between gap-4 group ${
+                      className={`text-left p-4 sm:p-5 rounded-2xl border transition-all flex items-start justify-between gap-4 group disabled:opacity-60 ${
                         isSelected
                           ? "border-botanical-900 bg-botanical-50/70 shadow-subtle"
                           : "border-botanical-200/80 hover:border-botanical-400 bg-white hover:bg-ivory/50"

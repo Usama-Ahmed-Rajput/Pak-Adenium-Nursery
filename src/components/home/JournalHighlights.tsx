@@ -49,7 +49,10 @@ export default function JournalHighlights({ articles }: JournalHighlightsProps) 
                   className="block relative aspect-[16/10] rounded-md overflow-hidden bg-[#F5F2EB]"
                 >
                   <img
-                    src={leadArticle.featured_image}
+                    src={
+                      leadArticle.featured_image ||
+                      "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?q=80&w=1200&auto=format&fit=crop"
+                    }
                     alt={leadArticle.title}
                     loading="lazy"
                     className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"

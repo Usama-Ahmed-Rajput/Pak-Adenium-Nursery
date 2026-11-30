@@ -16,6 +16,7 @@ export default function MediaManager() {
   const [isUploading, setIsUploading] = useState(false);
   const [search, setSearch] = useState("");
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+  const [deletingFilename, setDeletingFilename] = useState<string | null>(null);
   const [error, setError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -70,8 +71,10 @@ export default function MediaManager() {
   };
 
   const handleDelete = async (filename: string) => {
+    if (deletingFilename === filename) return;
     if (!confirm(`Delete image file "${filename}" permanently from storage?`)) return;
 
+    setDeletingFilename(filename);
     try {
       const res = await fetch(`/api/admin/media?filename=${encodeURIComponent(filename)}`, {
         method: "DELETE",
@@ -83,6 +86,8 @@ export default function MediaManager() {
       }
     } catch {
       alert("Network error.");
+    } finally {
+      setDeletingFilename(null);
     }
   };
 
@@ -228,8 +233,9 @@ export default function MediaManager() {
 
                   <button
                     type="button"
+                    disabled={deletingFilename === item.filename}
                     onClick={() => handleDelete(item.filename)}
-                    className="p-1 rounded text-red-500 hover:bg-red-50"
+                    className="p-1 rounded text-red-500 hover:bg-red-50 disabled:opacity-40"
                     title="Delete permanently"
                   >
                     <Trash2 className="w-3.5 h-3.5" />

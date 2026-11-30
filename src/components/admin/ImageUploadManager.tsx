@@ -210,7 +210,7 @@ export default function ImageUploadManager({
               }
             }}
             placeholder="https://images.unsplash.com/... or /uploads/..."
-            className="flex-1 bg-ivory border border-botanical-300 rounded-xl px-3 py-2 text-xs text-botanical-950 focus:outline-none focus:border-botanical-700 font-mono"
+            className="flex-1 min-w-0 bg-ivory border border-botanical-300 rounded-xl px-3 py-2 text-xs text-botanical-950 focus:outline-none focus:border-botanical-700 font-mono"
           />
           <button
             type="button"

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminSession } from "@/lib/auth";
+import { getAdminSession, setAdminSessionCookie } from "@/lib/auth";
+import { supabaseAdmin } from "@/lib/supabase/server";
 
 export async function GET() {
   const session = await getAdminSession();
@@ -25,18 +26,37 @@ export async function PUT(req: NextRequest) {
 
   try {
     const { name } = await req.json();
-    if (!name || !name.trim()) {
-      return NextResponse.json({ error: "Administrator name is required" }, { status: 400 });
+    const cleanName = typeof name === "string" ? name.trim() : "";
+    if (!cleanName || cleanName.length < 2) {
+      return NextResponse.json(
+        { error: "Administrator name is required (minimum 2 characters)" },
+        { status: 400 }
+      );
     }
 
-    // In this deployment, session carries user metadata
+    const now = new Date().toISOString();
+    const { error } = await supabaseAdmin
+      .from("site_settings")
+      .upsert(
+        { key: "admin_profile", value: { name: cleanName }, updated_at: now },
+        { onConflict: "key" }
+      );
+
+    if (error) {
+      console.error("Profile DB persistence error:", error);
+      return NextResponse.json({ error: "Failed to persist profile changes" }, { status: 500 });
+    }
+
+    const updatedUser = {
+      email: session.email,
+      name: cleanName,
+      role: session.role,
+    };
+    await setAdminSessionCookie(updatedUser);
+
     return NextResponse.json({
       success: true,
-      user: {
-        email: session.email,
-        name: name.trim(),
-        role: session.role,
-      },
+      user: updatedUser,
       message: "Administrator profile details updated successfully",
     });
   } catch (error) {

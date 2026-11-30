@@ -45,7 +45,10 @@ export default function CategoriesGrid({ categories }: CategoriesGridProps) {
               {/* Image */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F5F2EB]">
                 <img
-                  src={category.image_url}
+                  src={
+                    category.image_url ||
+                    "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop"
+                  }
                   alt={`${category.name} — Adenium Plants at Pak Adenium Pakistan`}
                   loading="lazy"
                   decoding="async"

@@ -12,6 +12,7 @@ export default function JournalAdminManager({ initialArticles }: { initialArticl
   const [editingArticle, setEditingArticle] = useState<Partial<Article> | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [notification, setNotification] = useState<{ message: string; type: "success" | "error" } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -69,8 +70,10 @@ export default function JournalAdminManager({ initialArticles }: { initialArticl
   };
 
   const handleDelete = async (id: string, title: string) => {
+    if (deletingId === id) return;
     if (!confirm(`Delete article "${title}"? This cannot be undone.`)) return;
 
+    setDeletingId(id);
     try {
       const res = await fetch(`/api/admin/journal?id=${id}`, { method: "DELETE" });
       if (res.ok) {
@@ -82,6 +85,8 @@ export default function JournalAdminManager({ initialArticles }: { initialArticl
       }
     } catch {
       showNotification("Error deleting article.", "error");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -188,8 +193,10 @@ export default function JournalAdminManager({ initialArticles }: { initialArticl
                   <Edit2 className="w-4 h-4" />
                 </button>
                 <button
+                  type="button"
+                  disabled={deletingId === art.id}
                   onClick={() => handleDelete(art.id, art.title)}
-                  className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors"
+                  className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors disabled:opacity-40"
                   title="Delete Guide"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -355,7 +362,7 @@ export default function JournalAdminManager({ initialArticles }: { initialArticl
                   </button>
                   <button
                     type="submit"
-                    disabled={isSaving}
+                    disabled={isSaving || isUploading}
                     className="px-6 py-2 rounded-xl bg-botanical-900 hover:bg-botanical-950 text-ivory font-semibold shadow-card flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
