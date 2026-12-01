@@ -366,7 +366,7 @@ export default function InventoryManager({ initialProducts, categories, initialE
                 const primaryThumb =
                   prod.images?.find((img) => img.is_primary)?.image_url ||
                   prod.images?.[0]?.image_url ||
-                  "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=400&auto=format&fit=crop";
+                  "/images/hero-poster.jpg";
 
                 return (
                   <tr key={prod.id} className="group hover:bg-ivory/60 transition-colors">
@@ -512,7 +512,7 @@ export default function InventoryManager({ initialProducts, categories, initialE
           const primaryThumb =
             prod.images?.find((img) => img.is_primary)?.image_url ||
             prod.images?.[0]?.image_url ||
-            "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=400&auto=format&fit=crop";
+            "/images/hero-poster.jpg";
 
           return (
             <div
@@ -629,7 +629,7 @@ export default function InventoryManager({ initialProducts, categories, initialE
                     src={
                       editingProduct.images?.find((img) => img.is_primary)?.image_url ||
                       editingProduct.images?.[0]?.image_url ||
-                      "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=400&auto=format&fit=crop"
+                      "/images/hero-poster.jpg"
                     }
                     alt={editingProduct.name}
                     className="w-full h-full object-cover"

@@ -91,7 +91,7 @@ function mapProduct(row: any): Product {
             {
               id: "img-fallback-" + row.id,
               image_url:
-                "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop",
+                "/images/hero-poster.jpg",
               alt_text: String(row.name),
               is_primary: true,
               display_order: 1,
@@ -598,7 +598,7 @@ export async function saveCategory(
     description: category.description || "",
     image_url:
       category.image_url ||
-      "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop",
+      "/images/hero-poster.jpg",
     display_order: Number(category.display_order ?? 1),
     is_active: category.is_active ?? true,
     updated_at: new Date().toISOString(),
@@ -976,7 +976,7 @@ export async function saveArticle(
     content: article.content,
     featured_image:
       article.featured_image ||
-      "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop",
+      "/images/hero-poster.jpg",
     author_name: article.author_name || "Pak Adenium Master Horticulturist",
     read_time_minutes: Number(article.read_time_minutes || 5),
     is_published: article.is_published ?? true,

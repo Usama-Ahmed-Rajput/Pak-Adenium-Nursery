@@ -112,7 +112,7 @@ export default function ProductManager({ initialProducts, categories }: ProductM
         {
           id: "img-" + Math.random().toString(36).substring(2, 7),
           image_url:
-            "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop",
+            "/images/hero-poster.jpg",
           alt_text: "Adenium flower plant",
           is_primary: true,
           display_order: 1,
@@ -346,7 +346,7 @@ export default function ProductManager({ initialProducts, categories }: ProductM
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-lg overflow-hidden bg-ivory-sand border border-botanical-200 flex-shrink-0 relative">
                         <img
-                          src={prod.images?.[0]?.image_url || "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=400&auto=format&fit=crop"}
+                          src={prod.images?.[0]?.image_url || "/images/hero-poster.jpg"}
                           alt={prod.name}
                           className="w-full h-full object-cover"
                         />

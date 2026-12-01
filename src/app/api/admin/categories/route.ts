@@ -4,6 +4,11 @@ import { getAdminSession } from "@/lib/auth";
 import { getCategories, saveCategory, deleteCategory } from "@/lib/db";
 
 export async function GET() {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const categories = await getCategories();
   return NextResponse.json({ categories });
 }

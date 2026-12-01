@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     `Buy authentic ${product.name} (${product.species}) at Pak Adenium Nursery. ${priceFormatted}. Safe nationwide delivery across Pakistan.`;
   const primaryImg =
     product.images[0]?.image_url ||
-    "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop";
+    "/images/hero-poster.jpg";
 
   return {
     title,

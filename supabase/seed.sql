@@ -4,7 +4,7 @@
 
 -- CATEGORIES
 INSERT INTO public.categories (id, name, slug, description, image_url, display_order, is_active) VALUES
-('c0000001-0000-0000-0000-000000000001', 'Grafted Varieties', 'grafted-varieties', 'Exquisite multi-petal layered blooms grafted onto robust 2-3 year acclimated rootstocks.', 'https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop', 1, true),
+('c0000001-0000-0000-0000-000000000001', 'Grafted Varieties', 'grafted-varieties', 'Exquisite multi-petal layered blooms grafted onto robust 2-3 year acclimated rootstocks.', '/images/hero-poster.jpg', 1, true),
 ('c0000001-0000-0000-0000-000000000002', 'Adenium Arabicum', 'adenium-arabicum', 'Prized for massive, sculptural caudex formations, wide branching, and natural bonsai silhouettes.', 'https://images.unsplash.com/photo-1509423350716-97f9360b4e09?q=80&w=1200&auto=format&fit=crop', 2, true),
 ('c0000001-0000-0000-0000-000000000003', 'Rare & Collector Hybrids', 'rare-collector-hybrids', 'Limited botanical treasures including Dorset Horn, Thai Socotranum, and variegated foliage.', 'https://images.unsplash.com/photo-1512428813834-c702c7702b78?q=80&w=1200&auto=format&fit=crop', 3, true),
 ('c0000001-0000-0000-0000-000000000004', 'Adenium Obesum', 'adenium-obesum', 'The quintessential Desert Rose featuring resilient vigor and profuse seasonal flushes.', 'https://images.unsplash.com/photo-1598880940371-c756e015fea1?q=80&w=1200&auto=format&fit=crop', 4, true),

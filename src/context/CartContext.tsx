@@ -64,7 +64,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         const primaryImg =
           rawImages.find((img) => img.is_primary)?.image_url ||
           rawImages[0]?.image_url ||
-          "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop";
+          "/images/hero-poster.jpg";
 
         const newItem: CartItem = {
           id: product.id,

@@ -157,7 +157,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       src={
                         product.images?.find((img) => img.is_primary)?.image_url ||
                         product.images?.[0]?.image_url ||
-                        "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=400&auto=format&fit=crop"
+                        "/images/hero-poster.jpg"
                       }
                       alt={product.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform"

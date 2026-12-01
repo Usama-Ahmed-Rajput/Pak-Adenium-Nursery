@@ -1,7 +1,7 @@
 import { SiteSettings } from "@/types";
 
 export const DEFAULT_OG_IMAGE =
-  "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop";
+  "/images/hero-poster.jpg";
 
 export function getSiteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "https://pak-adenium-nursery.vercel.app").replace(/\/$/, "");

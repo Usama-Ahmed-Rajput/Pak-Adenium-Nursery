@@ -47,7 +47,7 @@ export default function CategoriesGrid({ categories }: CategoriesGridProps) {
                 <img
                   src={
                     category.image_url ||
-                    "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop"
+                    "/images/hero-poster.jpg"
                   }
                   alt={`${category.name} — Adenium Plants at Pak Adenium Pakistan`}
                   loading="lazy"

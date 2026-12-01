@@ -31,7 +31,7 @@ export default function JournalAdminManager({ initialArticles }: { initialArticl
       excerpt: "",
       content: "## Overview\n\nNurturing healthy root architecture in the Pakistan climate...",
       featured_image:
-        "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop",
+        "/images/hero-poster.jpg",
       author_name: "Master Horticulturist, Pak Adenium",
       read_time_minutes: 5,
       is_published: true,

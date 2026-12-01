@@ -40,7 +40,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
       slug: "",
       description: "",
       image_url:
-        "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1200&auto=format&fit=crop",
+        "/images/hero-poster.jpg",
       display_order: categories.length + 1,
       is_active: true,
     });

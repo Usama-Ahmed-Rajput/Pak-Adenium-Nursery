@@ -78,7 +78,7 @@ export default async function AboutPage() {
             </div>
             <div className="rounded-3xl overflow-hidden aspect-[4/3] bg-ivory-sand border border-botanical-200">
               <img
-                src="https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=1000&auto=format&fit=crop"
+                src="/images/hero-poster.jpg"
                 alt="Multi-petal grafted bloom study"
                 className="w-full h-full object-cover"
               />

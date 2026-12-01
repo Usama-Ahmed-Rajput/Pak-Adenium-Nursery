@@ -279,7 +279,7 @@ export default function ImageUploadManager({
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =
-                    "https://images.unsplash.com/photo-1596724806740-d9962a93fa21?q=80&w=400&auto=format&fit=crop";
+                    "/images/hero-poster.jpg";
                 }}
               />
 
