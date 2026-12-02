@@ -386,6 +386,18 @@ export async function saveProduct(
 
   if (upsertErr) {
     console.error("saveProduct upsert error:", upsertErr);
+    const errMsg = `${upsertErr.message || ""} ${upsertErr.details || ""}`.toLowerCase();
+    if (upsertErr.code === "23505" || errMsg.includes("duplicate key")) {
+      const conflictErr = new Error(
+        errMsg.includes("sku")
+          ? `A product with SKU "${sku}" already exists. Please use a unique SKU.`
+          : errMsg.includes("slug")
+          ? `A product with slug "${slug}" already exists. Please choose a different product name or slug.`
+          : "A product with this SKU or slug already exists."
+      ) as Error & { status?: number };
+      conflictErr.status = 409;
+      throw conflictErr;
+    }
     throw new Error(`Failed to save product: ${upsertErr.message}`);
   }
 

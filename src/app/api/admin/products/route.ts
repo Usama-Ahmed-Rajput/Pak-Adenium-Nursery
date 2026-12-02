@@ -59,8 +59,12 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ success: true, product: saved });
-  } catch (error) {
+  } catch (error: unknown) {
     console.error("Save product error:", error);
+    const status = (error as { status?: number })?.status;
+    if (status === 409 && error instanceof Error) {
+      return NextResponse.json({ error: error.message }, { status: 409 });
+    }
     return NextResponse.json({ error: "Failed to save product" }, { status: 500 });
   }
 }

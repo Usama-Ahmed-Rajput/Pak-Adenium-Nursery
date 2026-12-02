@@ -91,10 +91,21 @@ export default function MediaManager() {
     }
   };
 
-  const handleCopy = (url: string) => {
-    navigator.clipboard.writeText(window.location.origin + url);
-    setCopiedUrl(url);
-    setTimeout(() => setCopiedUrl(null), 2500);
+  const handleCopy = async (url: string) => {
+    const trimmed = url.trim();
+    const isAbsolute = /^https?:\/\//i.test(trimmed);
+    const finalUrl = isAbsolute
+      ? trimmed
+      : `${window.location.origin}${trimmed.startsWith("/") ? trimmed : `/${trimmed}`}`;
+
+    try {
+      await navigator.clipboard.writeText(finalUrl);
+      setError("");
+      setCopiedUrl(url);
+      setTimeout(() => setCopiedUrl(null), 2500);
+    } catch {
+      setError("Failed to copy URL to clipboard. Please copy it manually.");
+    }
   };
 
   const filtered = media.filter((m) =>
