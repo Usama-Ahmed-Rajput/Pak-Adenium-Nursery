@@ -98,8 +98,10 @@ export default function ProductManager({ initialProducts, categories }: ProductM
       low_stock_threshold: 2,
       caudex_size: "Medium (16cm girth)",
       plant_age: "2.5 Years",
+      plant_height: "",
       is_grafted: true,
       pot_size: "8-inch Nursery Pot",
+      shipping_restrictions: "",
       description: "Cultivated in our Karachi nursery beds with high sun exposure.",
       care_watering: "Water thoroughly only when topsoil is 100% bone dry.",
       care_sunlight: "Full direct sun (6-8 hours minimum).",
@@ -776,6 +778,38 @@ export default function ProductManager({ initialProducts, categories }: ProductM
                       setIsDirty(true);
                     }}
                     placeholder="e.g. 3 Years"
+                    className="w-full bg-ivory border border-botanical-300 rounded-xl px-4 py-2.5"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-medium text-botanical-900 mb-1">
+                    Plant Height (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={editingProduct.plant_height || ""}
+                    onChange={(e) => {
+                      setEditingProduct({ ...editingProduct, plant_height: e.target.value });
+                      setIsDirty(true);
+                    }}
+                    placeholder="e.g. 25–30 cm"
+                    className="w-full bg-ivory border border-botanical-300 rounded-xl px-4 py-2.5"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-medium text-botanical-900 mb-1">
+                    Shipping Restrictions (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={editingProduct.shipping_restrictions || ""}
+                    onChange={(e) => {
+                      setEditingProduct({ ...editingProduct, shipping_restrictions: e.target.value });
+                      setIsDirty(true);
+                    }}
+                    placeholder="e.g. Bare-root nationwide / Karachi pickup only"
                     className="w-full bg-ivory border border-botanical-300 rounded-xl px-4 py-2.5"
                   />
                 </div>

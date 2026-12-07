@@ -23,8 +23,10 @@ export interface Product {
   low_stock_threshold: number;
   caudex_size: string;
   plant_age: string;
+  plant_height?: string;
   is_grafted: boolean;
   pot_size: string;
+  shipping_restrictions?: string;
   description: string;
   care_watering: string;
   care_sunlight: string;

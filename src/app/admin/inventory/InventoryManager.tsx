@@ -957,6 +957,41 @@ export default function InventoryManager({ initialProducts, categories, initialE
                 </div>
               </div>
 
+              {/* Optional Height & Shipping Restrictions */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-medium text-botanical-900 mb-1">
+                    Plant Height (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={editingProduct.plant_height || ""}
+                    onChange={(e) => {
+                      setEditingProduct({ ...editingProduct, plant_height: e.target.value });
+                      setIsDirty(true);
+                    }}
+                    placeholder="e.g. 25–30 cm"
+                    className="w-full bg-ivory border border-botanical-300 rounded-xl px-3 py-2"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-medium text-botanical-900 mb-1">
+                    Shipping Restrictions (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={editingProduct.shipping_restrictions || ""}
+                    onChange={(e) => {
+                      setEditingProduct({ ...editingProduct, shipping_restrictions: e.target.value });
+                      setIsDirty(true);
+                    }}
+                    placeholder="e.g. Bare-root nationwide / Karachi pickup only"
+                    className="w-full bg-ivory border border-botanical-300 rounded-xl px-3 py-2"
+                  />
+                </div>
+              </div>
+
               {/* Description */}
               <div>
                 <label className="block font-medium text-botanical-900 mb-1">

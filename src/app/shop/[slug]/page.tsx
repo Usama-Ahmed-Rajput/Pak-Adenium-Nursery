@@ -219,10 +219,22 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <span className="text-charcoal-muted block">Pot Container</span>
                     <span className="font-medium text-botanical-950">{product.pot_size}</span>
                   </div>
+                  {product.plant_height && (
+                    <div className="border-b border-botanical-100 pb-2">
+                      <span className="text-charcoal-muted block">Plant Height</span>
+                      <span className="font-medium text-botanical-950">{product.plant_height}</span>
+                    </div>
+                  )}
                   <div className="col-span-2 pt-1">
                     <span className="text-charcoal-muted block">Variety & Form</span>
                     <span className="font-medium text-botanical-950">{product.variety}</span>
                   </div>
+                  {product.shipping_restrictions && (
+                    <div className="col-span-2 border-t border-botanical-100 pt-2">
+                      <span className="text-charcoal-muted block">Shipping &amp; Handling</span>
+                      <span className="font-medium text-amber-800">{product.shipping_restrictions}</span>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
