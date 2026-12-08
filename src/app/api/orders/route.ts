@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { createOrder } from "@/lib/db";
+import { createOrder, getSiteSettings } from "@/lib/db";
 
 const orderSchema = z.object({
   customer_name: z.string().min(2, "Full name is required (minimum 2 letters)"),
@@ -29,6 +29,21 @@ export async function POST(req: NextRequest) {
     if (!parsed.success) {
       return NextResponse.json(
         { success: false, error: parsed.error.errors[0]?.message || "Validation failed" },
+        { status: 400 }
+      );
+    }
+
+    const settings = await getSiteSettings();
+    const pm = settings.payment_methods;
+    const method = parsed.data.payment_method;
+    const isMethodEnabled =
+      (method === "Cash on Delivery" && pm.cod_enabled !== false) ||
+      (method === "Bank Transfer" && pm.bank_transfer_enabled === true) ||
+      (method === "EasyPaisa/JazzCash" && Boolean(pm.easypaisa_enabled || pm.jazzcash_enabled));
+
+    if (!isMethodEnabled) {
+      return NextResponse.json(
+        { success: false, error: `${method} is currently unavailable. Please choose an enabled payment method.` },
         { status: 400 }
       );
     }

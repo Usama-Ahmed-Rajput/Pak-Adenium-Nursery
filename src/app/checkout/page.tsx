@@ -506,7 +506,11 @@ export default function CheckoutPage() {
                       <div className="flex items-center gap-2">
                         <Smartphone className="w-4 h-4 text-amber-600" />
                         <span className="text-sm font-semibold text-botanical-950">
-                          EasyPaisa / JazzCash Wallet
+                          {settings?.payment_methods?.easypaisa_enabled && settings?.payment_methods?.jazzcash_enabled
+                            ? "EasyPaisa / JazzCash Wallet"
+                            : settings?.payment_methods?.easypaisa_enabled
+                            ? "EasyPaisa Wallet"
+                            : "JazzCash Wallet"}
                         </span>
                       </div>
                       <p className="text-xs text-charcoal-muted mt-0.5">
@@ -514,13 +518,17 @@ export default function CheckoutPage() {
                       </p>
                       {formData.payment_method === "EasyPaisa/JazzCash" && (
                         <div className="mt-3 p-3 rounded-lg bg-ivory border border-botanical-200 text-xs space-y-1 font-mono text-botanical-900">
-                          {settings?.payment_methods?.easypaisa_number && (
+                          {settings?.payment_methods?.bank_title && (
+                            <p>Account Title: {settings.payment_methods.bank_title}</p>
+                          )}
+                          {settings?.payment_methods?.easypaisa_enabled && settings?.payment_methods?.easypaisa_number && (
                             <p>EasyPaisa: {settings.payment_methods.easypaisa_number}</p>
                           )}
-                          {settings?.payment_methods?.jazzcash_number && (
+                          {settings?.payment_methods?.jazzcash_enabled && settings?.payment_methods?.jazzcash_number && (
                             <p>JazzCash: {settings.payment_methods.jazzcash_number}</p>
                           )}
-                          {!settings?.payment_methods?.easypaisa_number && !settings?.payment_methods?.jazzcash_number && (
+                          {!(settings?.payment_methods?.easypaisa_enabled && settings?.payment_methods?.easypaisa_number) &&
+                            !(settings?.payment_methods?.jazzcash_enabled && settings?.payment_methods?.jazzcash_number) && (
                             <p>Number: {settings?.general?.phone || "+92 300 2560340"}</p>
                           )}
                           <p className="text-[10px] text-charcoal-muted font-sans">
