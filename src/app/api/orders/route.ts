@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { createOrder, getSiteSettings } from "@/lib/db";
+import { createOrder, getPaymentSettingsStrict } from "@/lib/db";
+import { isPaymentMethodEnabled } from "@/lib/paymentValidation";
 
 const orderSchema = z.object({
   customer_name: z.string().min(2, "Full name is required (minimum 2 letters)"),
@@ -33,15 +34,19 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const settings = await getSiteSettings();
-    const pm = settings.payment_methods;
-    const method = parsed.data.payment_method;
-    const isMethodEnabled =
-      (method === "Cash on Delivery" && pm.cod_enabled !== false) ||
-      (method === "Bank Transfer" && pm.bank_transfer_enabled === true) ||
-      (method === "EasyPaisa/JazzCash" && Boolean(pm.easypaisa_enabled || pm.jazzcash_enabled));
+    const paymentSettingsResult = await getPaymentSettingsStrict();
+    if (!paymentSettingsResult.ok) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Payment configuration is temporarily unavailable. Please try again shortly.",
+        },
+        { status: 503 }
+      );
+    }
 
-    if (!isMethodEnabled) {
+    const method = parsed.data.payment_method;
+    if (!isPaymentMethodEnabled(method, paymentSettingsResult.paymentMethods)) {
       return NextResponse.json(
         { success: false, error: `${method} is currently unavailable. Please choose an enabled payment method.` },
         { status: 400 }

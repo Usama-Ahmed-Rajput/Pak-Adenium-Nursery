@@ -16,6 +16,10 @@ import {
 import { initialSiteSettings } from "./initialData";
 import { supabase } from "@/lib/supabase/client";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import {
+  parseStrictPaymentSettings,
+  type StrictPaymentSettingsResult,
+} from "@/lib/paymentValidation";
 
 // ==========================================
 // HELPERS & MAPPERS
@@ -1065,6 +1069,34 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   } catch (err) {
     console.error("getSiteSettings unexpected error:", err);
     return initialSiteSettings;
+  }
+}
+
+/**
+ * Strictly fetches payment_methods from site_settings without falling back to initialSiteSettings.
+ * Used by /api/orders to fail closed (HTTP 503) if configuration cannot be verified.
+ */
+export async function getPaymentSettingsStrict(): Promise<StrictPaymentSettingsResult> {
+  try {
+    const { data, error } = await supabaseAdmin
+      .from("site_settings")
+      .select("value")
+      .eq("key", "payment_methods")
+      .maybeSingle();
+
+    if (error) {
+      console.error("getPaymentSettingsStrict query error:", error.message);
+      return { ok: false, reason: "query_error" };
+    }
+
+    if (!data) {
+      return { ok: false, reason: "missing" };
+    }
+
+    return parseStrictPaymentSettings(data.value);
+  } catch (err) {
+    console.error("getPaymentSettingsStrict unexpected error:", err);
+    return { ok: false, reason: "unexpected_error" };
   }
 }
 
