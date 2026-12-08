@@ -239,6 +239,21 @@ export default function Footer({
               </a>
             </li>
             <li className="pt-2 border-t border-botanical-800">
+              <Link href="/return-policy" className="hover:text-clay transition-colors">
+                Shipping &amp; Return Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy" className="hover:text-clay transition-colors">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="hover:text-clay transition-colors">
+                Terms &amp; Conditions
+              </Link>
+            </li>
+            <li className="pt-2 border-t border-botanical-800">
               <Link href="/admin/login" className="text-ivory/50 hover:text-ivory transition-colors">
                 Admin Portal Login
               </Link>
@@ -251,10 +266,10 @@ export default function Footer({
       <div className="border-t border-botanical-900 py-6 bg-botanical-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/50">
           <p>© {currentYear} Pak Adenium Nursery. Handcrafted botanical living sculptures. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <span>Dispatched via TCS, Leopards & Daewoo Cargo</span>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <span>Dispatched via TCS, Leopards &amp; Daewoo Cargo</span>
             <span>·</span>
-            <span>COD & Bank Transfer Supported</span>
+            <span>Cash on Delivery &amp; EasyPaisa Supported</span>
           </div>
         </div>
       </div>

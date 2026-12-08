@@ -72,7 +72,6 @@ export default function HeroSection({
             }`}
           >
             <source src="/videos/hero-garden.mp4" type="video/mp4" />
-            <source src="/Adenium_nursery_garden_website_hero_ffcdb007.mp4" type="video/mp4" />
           </video>
         ) : (
           <img

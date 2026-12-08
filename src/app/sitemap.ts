@@ -57,6 +57,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${baseUrl}/return-policy`,
+      lastModified: new Date("2026-12-08T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: new Date("2026-12-08T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date("2026-12-08T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
   ];
 
   const productRoutes: MetadataRoute.Sitemap = products.map((p) => ({
