@@ -28,7 +28,7 @@ export default function ProductCard({ product, whatsappNumber }: ProductCardProp
   const primaryImage =
     rawImages.find((img) => img.is_primary)?.image_url ||
     rawImages[0]?.image_url ||
-    "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=1200&auto=format&fit=crop";
+    "/images/hero-poster.jpg";
 
   const currentPrice = product.sale_price ?? product.price;
   const isSale = product.sale_price && product.sale_price < product.price;

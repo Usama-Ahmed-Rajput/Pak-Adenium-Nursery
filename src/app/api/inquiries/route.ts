@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: error?.message || "Failed to process your message. Please try again.",
+        error: "Failed to process your message. Please try again.",
       },
       { status: 500 }
     );

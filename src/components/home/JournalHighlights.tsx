@@ -51,7 +51,7 @@ export default function JournalHighlights({ articles }: JournalHighlightsProps) 
                   <img
                     src={
                       leadArticle.featured_image ||
-                      "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?q=80&w=1200&auto=format&fit=crop"
+                      "/images/hero-poster.jpg"
                     }
                     alt={leadArticle.title}
                     loading="lazy"

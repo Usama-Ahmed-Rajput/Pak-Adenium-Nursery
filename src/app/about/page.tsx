@@ -71,7 +71,7 @@ export default async function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="rounded-3xl overflow-hidden aspect-[4/3] bg-ivory-sand border border-botanical-200">
               <img
-                src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?q=80&w=1000&auto=format&fit=crop"
+                src="/images/hero-poster.jpg"
                 alt="Adenium bench cultivation"
                 className="w-full h-full object-cover"
               />
